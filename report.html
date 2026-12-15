@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Issue | CivicMind AI</title>
+    <link rel="stylesheet" href="css/report.css">
+</head>
+<body>
+    <section class="report">
+        <h2>Report Public Issue</h2>
+        <p>Submit your complaint and let AI prioritize it.</p>
+
+        <form id="complaintForm">
+
+            <button type="button" id="voiceAssistantBtn">
+                🎤 Start AI Voice Assistant
+            </button>
+            <p id="voiceStatus" style="text-align:center; margin-top:10px;"></p>
+
+            <input type="text" placeholder="Full Name" required>
+            <input type="tel" id="mobile" placeholder="Mobile Number" required>
+            <input type="text" placeholder="Location" required>
+
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="Road Damage">Road Damage</option>
+                <option value="Garbage">Garbage</option>
+                <option value="Water Leakage">Water Leakage</option>
+                <option value="Street Light">Street Light</option>
+                <option value="Drainage">Drainage</option>
+                <option value="Others">Others</option>
+            </select>
+
+            <textarea id="description" placeholder="Describe the Issue" rows="5"></textarea>
+
+            <input type="file" id="evidenceImage" accept="image/*">
+
+            <button type="submit">Submit Complaint</button>
+
+            <p id="successMessage" style="display:none; color:green; text-align:center; font-size:18px;">
+                ✅ Complaint Submitted Successfully! <br><br>
+            </p>
+            
+            <div id="dashboardBtn" style="display:none; text-align:center; margin-top:15px;">
+                <button type="button" onclick="window.location.href='ai-analysis.html'">
+                    📊 View AI Analysis
+                </button>
+            </div>
+
+            <div id="loading" style="display: none; text-align: center; margin-top: 20px;">
+                <h3>AI is Analyzing Your Complaint...</h3>
+                <p>Please wait...</p>
+            </div>
+        </form>
+    </section>
+
+    <script type="module" src="js/script.js"></script>
+</body>
+</html>

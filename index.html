@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicMind AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>NIVORA AI</h1>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-text">
+            <h1>
+               AI-Powered Citizen Intelligence Platform
+            </h1>
+
+            <p>
+                Helping citizens and governments work together to build smarter, safer and cleaner cities.
+            </p>
+            
+            <button onclick="window.location.href='report.html'">*
+                Get Started
+            </button>
+
+            <button onclick="window.location.href='officer-login.html'">
+                🏛️ Government Officer
+            </button>
+            
+            <button onclick="window.location.href='track.html'">
+                👤 Track My Complaint
+            </button>
+
+        </div>
+
+        <div class="hero-image">
+            <img src="./images/futuristic-robot-in-a-cityscape-ai-technology-and-urban-design-free-png.webp" alt="AI Robot">
+        </div>
+        
+    </section>
+
+    <section id="features" class="features">
+        <h2>Why choose NIVORA AI</h2>
+        <div class="feature-container">
+            <div class="card">
+                <h3>Smart Priority Score</h3>
+                <p>AI analyzes urgency and assigns a priority score critical problems are solved first.</p>
+            </div>
+
+            <div class="card">
+                <h3>Government Dashboard</h3>
+                <p>Officials can view reports, monitor progress, and make faster decisions using 
+                    real-time insights.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <h2>How It Works</h2>
+        <div class="steps">
+
+            <div class="step">
+                <h3>📷 1. Report Issue</h3>
+                <p>Citizens submit complaints with photos and location</p>
+            </div>
+
+            <div class="step">
+                <h3>📊 2. AI Analysis</h3>
+                <p>AI Analyzes the issue and assigns a priority score</p>
+            </div>
+
+            <div class="step">
+                <h3>🏛️ 3. Government Action</h3>
+                <p>Officials review and resolve issues faster</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About NIVORA AI</h2>
+        <p>NIVORA AI is an AI-powered citizen intelligence platform that helps citizen report
+            public issues quickly and enables government officials to analyze, prioritize, and
+            resolve complaints efficiently.
+        </p>
+
+        <div class="about-boxes">
+            <div class="about-card">
+                <h3>AI Analysis</h3>
+                <p>Automatically analyzes and prioritizes complaints</p>
+            </div>
+
+            <div class="about-card">
+                <h3>Smart Dashboard</h3>
+                <p>Provides real-time reports and insights for officials</p>
+            </div>
+
+            <div class="about-card">
+                <h3>Faster Resolution</h3>
+                <p>Helps to solve public issues quickly and efficiently</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Contact Us</h2>
+        <p>Have questions or want to report an issue? Get in touch with us.</p>
+
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your email" required>
+            <textarea placeholder="Your Message" rows="5"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>NIVORA AI</h3>
+            <p>Empowering citizens.  Enabling smarter governance.</p>
+
+            <p>anulol123@gmail.com</p>
+            <p>+91 93608 40712</p>
+
+            <p class="copyright">2026 NIVORA AI. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
+
+    import {getFirestore} from
+    "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+    
+    const firebaseConfig = {
+        apiKey: "AIzaSyDBEiX_9V0tgruXrcK6tg3xGiT_-pkNCTk",
+        authDomain: "civicmind-ai-3b1f4.firebaseapp.com",
+        projectId: "civicmind-ai-3b1f4",
+        storageBucket: "civicmind-ai-3b1f4.firebasestorage.app",
+        messagingSenderId: "489952281304",
+        appId: "1:489952281304:web:a9677eabb226501a460dad"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    console.log("Firebase Connected Successfully!");
+    </script>
+    
+</body>
+
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track My Complaint - NIVORA AI</title>
+
+    <link rel="stylesheet" href="css/track.css">
+</head>
+
+<body>
+
+    <h1>NIVORA AI</h1>
+
+    <h2>Track My Complaint</h2>
+
+    <p>
+        Enter your Complaint ID to view the latest status.
+    </p>
+
+    <input
+        type="text"
+        id="complaintId"
+        placeholder="Enter Complaint ID"
+    >
+
+    <button onclick="trackComplaint()">
+        Track Complaint
+    </button>
+
+
+    <!-- Complaint Result -->
+
+    <div id="result"></div>
+
+
+    <!-- Complaint Timeline -->
+
+    <div id="timeline" style="display:none;">
+
+        <h3>Complaint Progress</h3>
+
+        <div class="timeline">
+
+            <div class="timeline-step" id="stepSubmitted">
+
+                <div class="timeline-dot">
+                    ✓
+                </div>
+
+                <div>
+                    <strong>Complaint Submitted</strong>
+
+                    <p>
+                        Your complaint has been received.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="timeline-step" id="stepAI">
+
+                <div class="timeline-dot">
+                    🤖
+                </div>
+
+                <div>
+                    <strong>AI Analysis</strong>
+
+                    <p>
+                        Complaint analyzed and prioritized.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="timeline-step" id="stepAccepted">
+
+                <div class="timeline-dot">
+                    🏛️
+                </div>
+
+                <div>
+                    <strong>Accepted by Officer</strong>
+
+                    <p>
+                        Complaint accepted by the concerned officer.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="timeline-step" id="stepProgress">
+
+                <div class="timeline-dot">
+                    🚧
+                </div>
+
+                <div>
+                    <strong>Work In Progress</strong>
+
+                    <p>
+                        Action is being taken.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="timeline-step" id="stepResolved">
+
+                <div class="timeline-dot">
+                    ✓
+                </div>
+
+                <div>
+                    <strong>Resolved</strong>
+
+                    <p>
+                        Complaint has been resolved.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script type="module">
+
+        import { initializeApp }
+        from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
+
+        import {
+            getFirestore,
+            collection,
+            getDocs
+        }
+        from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+
+
+        // Firebase Configuration
+
+        const firebaseConfig = {
+
+            apiKey: "AIzaSyDBEiX_9V0tgruXrcK6tg3xGiT_-pkNCTk4",
+
+            authDomain: "civicmind-ai-3b1f4.firebaseapp.com",
+
+            projectId: "civicmind-ai-3b1f4",
+
+            storageBucket: "civicmind-ai-3b1f4.firebasestorage.app",
+
+            messagingSenderId: "489952281304",
+
+            appId: "1:489952281304:web:a9677eabb226501a460dad"
+        };
+
+
+        const app = initializeApp(firebaseConfig);
+
+        const db = getFirestore(app);
+
+
+        console.log("🔥 Track Complaint Firebase Connected");
+
+
+        // Track Complaint Function
+
+        window.trackComplaint = async function () {
+
+            const complaintId =
+                document
+                    .getElementById("complaintId")
+                    .value
+                    .trim();
+
+
+            // Empty Complaint ID
+
+            if (complaintId === "") {
+
+                alert("Please enter your Complaint ID.");
+
+                return;
+            }
+
+
+            // Show loading
+
+            document.getElementById("result").innerHTML = `
+                <p>🔍 Searching complaint...</p>
+            `;
+
+            document.getElementById("timeline").style.display = "none";
+
+
+            try {
+
+                // Get complaints from Firebase
+
+                const snapshot =
+                    await getDocs(
+                        collection(db, "complaints")
+                    );
+
+
+                let foundComplaint = null;
+
+
+                // Find matching Complaint ID
+
+                snapshot.forEach((documentSnapshot) => {
+
+                    const complaint =
+                        documentSnapshot.data();
+
+
+                    if (
+                        complaint.complaintId === complaintId
+                    ) {
+
+                        foundComplaint = complaint;
+
+                    }
+
+                });
+
+
+                // Complaint not found
+
+                if (!foundComplaint) {
+
+                    document.getElementById("result").innerHTML = `
+                        <p>
+                            ❌ Complaint not found.
+                        </p>
+                    `;
+
+                    return;
+                }
+
+
+                // --------------------------------
+                // STATUS COLOUR
+                // --------------------------------
+
+                let statusClass = "status-ai";
+
+
+                if (
+                    foundComplaint.status ===
+                    "Accepted by Officer"
+                ) {
+
+                    statusClass = "status-accepted";
+
+                }
+
+                else if (
+                    foundComplaint.status ===
+                    "Work In Progress"
+                ) {
+
+                    statusClass = "status-progress";
+
+                }
+
+                else if (
+                    foundComplaint.status ===
+                    "Resolved"
+                ) {
+
+                    statusClass = "status-resolved";
+
+                }
+
+
+                // --------------------------------
+                // SHOW COMPLAINT RESULT
+                // --------------------------------
+
+                document.getElementById("result").innerHTML = `
+
+                    <h3>
+                        Complaint Status
+                    </h3>
+
+
+                    <p>
+                        <strong>
+                            Complaint ID:
+                        </strong>
+
+                        ${foundComplaint.complaintId}
+                    </p>
+
+
+                    <p>
+                        <strong>
+                            Status:
+                        </strong>
+
+                        <span class="status-badge ${statusClass}">
+                            ${foundComplaint.status || "AI Processing"}
+                        </span>
+                    </p>
+
+
+                    <p>
+                        <strong>
+                            Department:
+                        </strong>
+
+                        ${foundComplaint.department || "-"}
+                    </p>
+
+
+                    <p>
+                        <strong>
+                            Action Taken:
+                        </strong>
+
+                        ${
+                            foundComplaint.actionTaken ||
+                            "No action update yet."
+                        }
+                    </p>
+
+                `;
+
+
+                // --------------------------------
+                // SHOW TIMELINE
+                // --------------------------------
+
+                document.getElementById("timeline")
+                    .style.display = "block";
+
+
+                const status =
+                    foundComplaint.status ||
+                    "AI Processing";
+
+
+                // Current stage
+
+                const steps = {
+
+                    "AI Processing": 1,
+
+                    "Accepted by Officer": 2,
+
+                    "Work In Progress": 3,
+
+                    "Resolved": 4
+
+                };
+
+
+                const currentStep =
+                    steps[status] || 1;
+
+
+                // Timeline elements
+
+                const timelineSteps = [
+
+                    "stepSubmitted",
+
+                    "stepAI",
+
+                    "stepAccepted",
+
+                    "stepProgress",
+
+                    "stepResolved"
+
+                ];
+
+
+                // Update timeline
+
+                timelineSteps.forEach(
+                    (stepId, index) => {
+
+                        const step =
+                            document.getElementById(stepId);
+
+
+                        if (step) {
+
+                            if (
+                                index <= currentStep
+                            ) {
+
+                                step.classList.add(
+                                    "completed"
+                                );
+
+                            }
+
+                            else {
+
+                                step.classList.remove(
+                                    "completed"
+                                );
+
+                            }
+
+                        }
+
+                    }
+                );
+
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "Tracking Error:",
+                    error
+                );
+
+
+                document.getElementById("result").innerHTML = `
+
+                    <p>
+                        ❌ Unable to track complaint.
+                    </p>
+
+                `;
+
+                document.getElementById("timeline")
+                    .style.display = "none";
+
+            }
+
+        };
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Analysis</title>
+    <link rel="stylesheet" href="css/analysis.css">
+</head>
+<body>
+    
+    <div class="container">
+        <h1>🤖 AI Complaint Analysis</h1>
+        
+        <div class="card">
+            
+            <div class="info-box">
+                <p><strong>Priority:</strong> <span id="priority"></span></p>
+                <p><strong>Department:</strong> <span id="department"></span></p>
+                <p><strong>AI Confidence:</strong> <span id="confidence"></span></p>
+            </div>
+
+            <hr>
+            <h2>📊 AI Smart Insights</h2>
+            
+            <div class="info-box">
+                <p><strong>Estimated Resolution Time:</strong> <span id="time"></span></p>
+                <p><strong>Affected Citizens:</strong> <span id="affected"></span></p>
+                <p><strong>Risk Level:</strong> <span id="risk"></span></p>
+                <p><strong>Nearest Department:</strong> <span id="nearest"></span></p>
+            </div>
+
+            <h3>📅 AI Action Timeline</h3>
+            
+            <div class="timeline">
+                
+                <div class="step completed">
+                    ✅ Complaint Submitted
+                </div>
+                
+                <div class="step completed">
+                    🤖 AI Analysis Completed
+                </div>
+                
+                <div class="step active">
+                    📤 Department Assigned
+                </div>
+                
+                <div class="step">
+                    👨‍🔧 Engineer Assigned
+                </div>
+                
+                <div class="step">
+                    ✔ Complaint Resolved
+                </div>
+            </div>
+
+            <div class="info-box">
+                <p><strong>🤖 AI Risk Score:</strong> <span id="riskScore"></span></p>
+                <p><strong>🚨 Incident Level:</strong> <span id="incidentLevel"></span></p>
+                <p><strong>⏱ Estimated Resolution:</strong> <span id="resolutionTime"></span></p>
+            </div>
+            
+            <ul>
+                <li>✔ Assign nearest field engineer</li>
+                <li>✔ Stop water flow temporarily</li>
+                <li>✔ Repair damaged pipeline</li>
+                <li>✔ Notify citizen after completion</li>
+            </ul>
+            
+            <button onclick="window.location.href='officer-login.html'">
+                Go to Dashboard
+            </button>
+
+            <button onclick="window.location.href='track.html'">
+                👤 For Citizen – Track My Complaint
+            </button>
+
+        </div>
+    </div>
+
+    <script>
+    const category = localStorage.getItem("complaintCategory");
+    alert(category);
+    
+    let priority = "";
+    let department = "";
+    let confidence = "";
+    let time = "";
+    let affected = "";
+    let risk = "";
+    let nearest = "";
+    let riskScore = "";
+    let incidentLevel = "";
+    let resolutionTime = "";
+    
+    priority = localStorage.getItem("complaintPriority") || "MEDIUM";
+    department = localStorage.getItem("complaintDepartment") || "AI Routing Required";
+    time = localStorage.getItem("complaintResolution") || "Under Assessment";
+    aiReason = localStorage.getItem("aiReason") || "AI analysis completed.";
+    
+    confidence = "AI Generated";
+    affected = "Based on complaint details";
+    risk = priority;
+    nearest = department;
+    riskScore = priority;
+    incidentLevel = priority;
+    resolutionTime = time;
+    
+    document.getElementById("priority").innerHTML = priority;
+    document.getElementById("department").innerHTML = department;
+    document.getElementById("confidence").innerHTML = confidence;
+
+    document.getElementById("time").innerHTML = time;
+    document.getElementById("affected").innerHTML = affected;
+    document.getElementById("risk").innerHTML = risk;
+    document.getElementById("nearest").innerHTML = nearest;
+
+    document.getElementById("riskScore").innerHTML = riskScore;
+    document.getElementById("incidentLevel").innerHTML = incidentLevel;
+    document.getElementById("resolutionTime").innerHTML = resolutionTime;
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+    <script>
+    if (sessionStorage.getItem("officerLoggedIn") !== "true") {
+        window.location.href = "officer-login.html";}
+    </script>
+
+    <h1>NIVORA AI Dashboard</h1>
+    <div id="dateTime" class="datetime"></div>
+    <p style="text-align: center;">Real-Time AI Complaint Monitoring System</p>
+
+    <div class="dashboard-cards">
+        <div class="card total">
+            <h2 id="totalCount">86</h2>
+            <p>Total Complaints</p>
+        </div>
+
+        <div class="card high">
+            <h2 id="highCount">12</h2>
+            <p>High Priority</p>
+        </div>
+
+        <div class="card medium">
+            <h2 id="mediumCount">28</h2>
+            <p>Medium Priority</p>
+        </div>
+
+        <div class="card low">
+            <h2 id="lowCount">46</h2>
+            <p>Low Priority</p>
+        </div>
+    </div>
+    
+    <div class="alert-panel">
+        <h2>🚨 AI Live Emergency Alerts</h2>
+        
+        <div class="alert high1">
+            🔴 <b>High Alert:</b> Major road accident reported near Anna Nagar. Emergency team dispatched.
+        </div>
+        
+        <div class="alert medium1">
+            🟠 <b>Medium Alert:</b> Water leakage detected in Zone 3. Water Board notified.
+        </div>
+        
+        <div class="alert low1">
+            🟢 <b>Low Alert:</b> Street light maintenance scheduled for tonight.
+        </div>
+    </div>
+
+    <div class="ai-box">
+        <h2>🤖 AI Decision Support System</h2>
+        <p>Real-time AI insights generated from complaint severity, 
+            urgency, location, and public impact analysis.</p>
+            
+        <div class="recommendation emergency">
+            <h3>🚨 Emergency Response</h3>
+            <p>An accident-related complaint has been classified as <b>High Priority</b>.
+                AI recommends immediate dispatch of emergency services and traffic management personnel.</p>
+        </div>
+
+        <div class="recommendation water">
+            <h3>💧 Water Supply Management</h3>
+            <p>Multiple water leakage complaints have been detected in Zone 3. 
+                Assign the Municipal Water Department to prevent water loss and service disruption.</p>
+        </div>
+
+        <div class="recommendation waste">
+            <h3>🗑️ Waste Collection Optimization</h3>
+            <p>Garbage complaints have increased in residential areas. AI recommends deploying an additional waste collection vehicle during peak hours.</p>
+        </div>
+        
+        <div class="recommendation street">
+            <h3>💡 Street Light Maintenance</h3>
+            <p>Street light failures have been reported in multiple locations. Assign the Electrical Maintenance Team to improve road safety during night hours.</p>
+        </div>
+        
+        <div class="recommendation summary">
+            <h3>📊 AI Operational Summary</h3>
+            <p>
+                • Total Complaints: <b id="summaryTotal">86</b><br>
+                • High Priority: <b id="summaryHigh">12</b><br>
+                • Medium Priority: <b id="summaryMedium">28</b><br>
+                • Low Priority: <b id="summaryLow">46</b><br><br>
+
+                AI recommends prioritizing High Priority complaints to reduce public safety risks and improve emergency response efficiency.
+            </p>
+            
+            <p class="confidence">
+                🟢 AI Confidence Score : <b>96.8%</b>
+            </p>
+        </div>
+
+    </div>
+
+    <div class="timeline-box">
+        <h2>🏛 Government Action Timeline</h2>
+        
+        <div class="timeline-item">
+            ✅ Complaint Submitted
+        </div>
+        
+        <div class="timeline-item">
+            🤖 AI Analysis Completed
+        </div>
+        
+        <div class="timeline-item">
+            🏢 Department Assigned
+        </div>
+        
+        <div class="timeline-item">
+            🚓 Field Team Dispatched
+        </div>
+        
+        <div class="timeline-item">
+            ✔ Complaint Resolved
+        </div>
+    </div>
+
+    <h2>🌍 Civic Impact Dashboard</h2>
+    
+    <div class="impact-dashboard">
+        
+        <div class="impact-card">
+            <h3>👥 Citizens Helped</h3>
+            <h1>12,480</h1>
+        </div>
+        
+        <div class="impact-card">
+            <h3>⚡ Average Response Time</h3>
+            <h1>18 Hours</h1>
+        </div>
+        
+        <div class="impact-card">
+            <h3>🤖 AI Accuracy</h3>
+            <h1>96.8%</h1>
+        </div>
+        
+        <div class="impact-card">
+            <h3>🏛 Departments Connected</h3>
+            <h1>6</h1>
+        </div>
+    
+    </div>
+
+    <h2>🏛 Government Officer Panel</h2>
+
+    <div class="officer-panel">
+        
+        <input
+        type="text"
+        id="actionNote"
+        placeholder="Enter action taken by officer">
+        
+        <button class="accept-btn"onclick="updateStatus('Accepted by Officer')">
+            ✅ Accept Complaint
+        </button>
+        
+        <button class="progress-btn"onclick="updateStatus('Work In Progress')">
+            🚧 Start Work
+        </button>
+        
+        <button class="resolve-btn"onclick="updateStatus('Resolved')">
+            ✔️ Mark as Resolved
+        </button>
+    
+    </div>
+
+    <h2>Recent Complaints</h2>
+
+    <table>
+        <tr>
+            <th>Complaint ID</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        <tbody id="complaintsTable">
+            
+            
+        </tbody>
+    </table>
+
+    <h2>📊 AI Performance Metrics</h2>
+    
+    <div class="metrics">
+        <div class="metric-card">
+            <h3>⚡ Response Time</h3>
+            <h2>1.8 sec</h2>
+        </div>
+        
+        <div class="metric-card">
+            <h3>🎯 AI Accuracy</h3>
+            <h2>96.8%</h2>
+        </div>
+        
+        <div class="metric-card">
+            <h3>📈 Complaints Processed</h3>
+            <h2 id="processedCount">87</h2>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <h2>📈 Real-Time Complaint Analytics</h2>
+    <div class="bar-chart-container">
+        <canvas id="barChart" width="500" height="300"></canvas>
+    </div>
+
+    <button onclick="downloadReport()" class="download-btn">
+        📄 Download Report
+    </button>
+
+    <h2>
+        🔍 Search Complaint
+    </h2>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Enter Compaint ID">
+        <button onclick="searchComplaint()">Search</button>
+    </div>
+
+    <div id="result"></div>
+
+    <script type="module">
+
+import { initializeApp } 
+from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
+
+import {
+    getFirestore,
+    collection,
+    getDocs,
+    query,
+    orderBy,
+    limit,
+    doc,
+    updateDoc
+}
+from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+
+
+// ======================================
+// FIREBASE CONFIG
+// ======================================
+
+const firebaseConfig = {
+
+    apiKey: "AIzaSyDBEiX_9V0tgruXrcK6tg3xGiT_-pkNCTk",
+
+    authDomain: "civicmind-ai-3b1f4.firebaseapp.com",
+
+    projectId: "civicmind-ai-3b1f4",
+
+    storageBucket: "civicmind-ai-3b1f4.firebasestorage.app",
+
+    messagingSenderId: "489952281304",
+
+    appId: "1:489952281304:web:a9677eabb226501a460dad"
+};
+
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+console.log("🔥 Dashboard Firebase Connected");
+
+
+// ======================================
+// DATE & TIME
+// ======================================
+
+function updateDateTime(){
+
+    const now = new Date();
+
+    document.getElementById("dateTime").innerHTML =
+        "📅 " + now.toLocaleDateString() +
+        " | 🕒 " + now.toLocaleTimeString();
+}
+
+updateDateTime();
+
+setInterval(updateDateTime, 1000);
+
+
+// ======================================
+// LOAD COMPLAINTS FROM FIREBASE
+// ======================================
+let selectedComplaintDocId = null;
+let selectedComplaintData = null;
+
+
+async function loadComplaints() {
+
+    try {
+
+        const complaintsRef =
+            collection(db, "complaints");
+
+        const complaintQuery =
+            query(
+                complaintsRef,
+                orderBy("createdAt", "desc"),
+                limit(20)
+            );
+
+        const snapshot =
+            await getDocs(complaintQuery);
+
+        const table =
+            document.getElementById("complaintsTable");
+
+        table.innerHTML = "";
+        let total = 0;
+        let high = 0;
+        let medium = 0;
+        let low = 0;
+
+        if (snapshot.empty) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="5">
+                        No complaints available
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+
+        snapshot.forEach((documentSnapshot) => {
+
+            const complaint =
+                documentSnapshot.data();
+
+                if (complaint.status === "Resolved") {
+                    return;}
+
+                total++;
+                
+                if (complaint.priority === "HIGH") {
+                    high++;}
+                    
+                else if (complaint.priority === "MEDIUM") {
+                    medium++;}
+                    
+                else if (complaint.priority === "LOW") {
+                    low++;}
+
+            const row =
+                document.createElement("tr");
+
+
+            row.innerHTML = `
+
+                <td>
+                    ${complaint.complaintId || "-"}
+                </td>
+
+                <td>
+                    ${complaint.category || "-"}
+                </td>
+
+                <td>
+                    ${complaint.priority || "-"}
+                </td>
+
+                <td>
+                    ${complaint.status || "-"}
+                </td>
+
+                <td>
+
+                    <button
+                        onclick="manageComplaint('${documentSnapshot.id}')"
+                        class="manage-btn">
+
+                        ⚙️ Manage
+
+                    </button>
+
+                </td>
+
+            `;
+
+
+            table.appendChild(row);
+
+        });
+
+        document.getElementById("totalCount").textContent = total;
+        document.getElementById("highCount").textContent = high;
+        document.getElementById("mediumCount").textContent = medium;
+        document.getElementById("lowCount").textContent = low;
+
+
+        console.log(
+            "✅ Firebase complaints loaded"
+        );
+
+    }
+
+    catch(error) {
+
+        console.error(
+            "❌ Error loading complaints:",
+            error
+        );
+
+    }
+}
+
+
+loadComplaints();
+
+// ======================================
+// MANAGE SELECTED COMPLAINT
+// ======================================
+
+window.manageComplaint = async function(documentId) {
+
+    try {
+
+        const snapshot =
+            await getDocs(
+                collection(db, "complaints")
+            );
+
+        let selectedComplaint = null;
+
+
+        snapshot.forEach((documentSnapshot) => {
+
+            if (documentSnapshot.id === documentId) {
+
+                selectedComplaint =
+                    documentSnapshot.data();
+
+            }
+
+        });
+
+
+        if (!selectedComplaint) {
+
+            alert("❌ Complaint not found.");
+
+            return;
+
+        }
+
+
+        // Store selected complaint
+
+        selectedComplaintDocId = documentId;
+
+        selectedComplaintData = selectedComplaint;
+
+
+        // ======================================
+        // CATEGORY BASED ACTION
+        // ======================================
+
+        let suggestedAction = "";
+
+
+        if (selectedComplaint.category === "Water Leakage") {
+
+            suggestedAction =
+                "Pipeline inspection and leakage repair required.";
+
+        }
+
+        else if (selectedComplaint.category === "Road Damage") {
+
+            suggestedAction =
+                "Road damage inspection and repair required.";
+
+        }
+
+        else if (selectedComplaint.category === "Garbage") {
+
+            suggestedAction =
+                "Waste collection vehicle should be assigned.";
+
+        }
+
+        else if (selectedComplaint.category === "Street Light") {
+
+            suggestedAction =
+                "Electrical maintenance team inspection required.";
+
+        }
+
+        else if (selectedComplaint.category === "Drainage") {
+
+            suggestedAction =
+                "Drain blockage inspection and cleaning required.";
+
+        }
+
+        else {
+
+            suggestedAction =
+                "Complaint requires officer verification.";
+
+        }
+
+
+        // Put suggested action in action box
+
+        document.getElementById("actionNote").value =
+            suggestedAction;
+
+
+        alert(
+            "📋 Complaint Selected!\n\n" +
+
+            "Complaint ID: " +
+            selectedComplaint.complaintId +
+
+            "\nCategory: " +
+            selectedComplaint.category +
+
+            "\nPriority: " +
+            selectedComplaint.priority +
+
+            "\n\nSuggested Government Action:\n" +
+            suggestedAction
+        );
+
+
+    }
+
+    catch(error) {
+
+        console.error(
+            "Manage Complaint Error:",
+            error
+        );
+
+        alert(
+            "❌ Unable to select complaint."
+        );
+
+    }
+
+};
+
+// ======================================
+// GOVERNMENT OFFICER STATUS UPDATE
+// ======================================
+window.updateStatus = async function(status) {
+
+    if (!selectedComplaintDocId) {
+
+        alert(
+            "⚠️ First click the Manage button for a complaint."
+        );
+
+        return;
+
+    }
+
+
+    const actionNote =
+        document.getElementById("actionNote").value.trim();
+
+
+    if (actionNote === "") {
+
+        alert(
+            "⚠️ Please enter the action taken."
+        );
+
+        return;
+
+    }
+
+
+    try {
+
+        const complaintRef =
+            doc(
+                db,
+                "complaints",
+                selectedComplaintDocId
+            );
+
+
+        await updateDoc(
+            complaintRef,
+            {
+
+                status: status,
+
+                actionTaken: actionNote,
+
+                updatedAt: new Date()
+
+            }
+        );
+
+
+        alert(
+            "✅ Complaint Updated Successfully!\n\n" +
+
+            "Complaint: " +
+            selectedComplaintData.complaintId +
+
+            "\nCategory: " +
+            selectedComplaintData.category +
+
+            "\nStatus: " +
+            status +
+
+            "\nAction: " +
+            actionNote
+        );
+
+
+        // Reload table
+
+        await loadComplaints();
+
+
+        // Clear selection
+
+        selectedComplaintDocId = null;
+
+        selectedComplaintData = null;
+
+        document.getElementById(
+            "actionNote"
+        ).value = "";
+
+
+    }
+
+    catch(error) {
+
+        console.error(
+            "Firebase Update Error:",
+            error
+        );
+
+        alert(
+            "❌ Complaint update failed."
+        );
+
+    }
+
+};
+
+// ======================================
+// SELECT / MANAGE A COMPLAINT
+// ======================================
+
+window.manageComplaint = async function(documentId) {
+
+    try {
+
+        const complaintRef =
+            doc(db, "complaints", documentId);
+
+        const complaintSnapshot =
+            await getDocs(
+                query(
+                    collection(db, "complaints")
+                )
+            );
+
+        let foundComplaint = null;
+
+        complaintSnapshot.forEach((item) => {
+
+            if (item.id === documentId) {
+
+                foundComplaint = item.data();
+
+            }
+
+        });
+
+
+        if (!foundComplaint) {
+
+            alert("❌ Complaint not found.");
+
+            return;
+
+        }
+
+
+        // Store selected complaint
+
+        selectedComplaintDocId = documentId;
+
+        selectedComplaintData = foundComplaint;
+
+
+        // Show category-specific action
+
+        let suggestion = "";
+
+
+        if (foundComplaint.category === "Water Leakage") {
+
+            suggestion =
+                "Pipeline inspection and leakage repair required.";
+
+        }
+
+        else if (foundComplaint.category === "Road Damage") {
+
+            suggestion =
+                "Road damage inspection and repair required.";
+
+        }
+
+        else if (foundComplaint.category === "Garbage") {
+
+            suggestion =
+                "Waste collection vehicle should be assigned.";
+
+        }
+
+        else if (foundComplaint.category === "Street Light") {
+
+            suggestion =
+                "Electrical maintenance team inspection required.";
+
+        }
+
+        else if (foundComplaint.category === "Drainage") {
+
+            suggestion =
+                "Drain blockage inspection and cleaning required.";
+
+        }
+
+        else {
+
+            suggestion =
+                "Complaint requires officer verification.";
+
+        }
+
+
+        // Put suggestion inside action box
+
+        const actionNote =
+            document.getElementById("actionNote");
+
+
+        actionNote.value = suggestion;
+
+
+        actionNote.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+
+        alert(
+            "📋 Complaint Selected!\n\n" +
+
+            "Complaint ID: " +
+            (foundComplaint.complaintId || "-") +
+
+            "\nCategory: " +
+            (foundComplaint.category || "-") +
+
+            "\nPriority: " +
+            (foundComplaint.priority || "-") +
+
+            "\n\nSuggested Action:\n" +
+            suggestion
+        );
+
+    }
+
+    catch(error) {
+
+        console.error(
+            "Manage Complaint Error:",
+            error
+        );
+
+        alert(
+            "❌ Unable to select complaint."
+        );
+
+    }
+
+};
+
+
+// ======================================
+// SEARCH COMPLAINT
+// ======================================
+
+window.searchComplaint = async function(){
+
+    const id =
+        document
+        .getElementById("searchInput")
+        .value
+        .trim();
+
+
+    const result =
+        document.getElementById("result");
+
+
+    if(id === ""){
+
+        result.innerHTML =
+            "<p>Please enter Complaint ID.</p>";
+
+        return;
+
+    }
+
+
+    try{
+
+        const snapshot =
+            await getDocs(
+                collection(db, "complaints")
+            );
+
+
+        let found = null;
+
+
+        snapshot.forEach(
+            (documentSnapshot) => {
+
+                const complaint =
+                    documentSnapshot.data();
+
+                    if (complaint.status === "Resolved") {
+                        return;}
+
+
+                if(
+                    complaint.complaintId === id
+                ){
+
+                    found = complaint;
+
+                }
+
+            }
+        );
+
+
+        if(found){
+
+            result.innerHTML = `
+
+                <div class="complaint-result">
+
+                    <h3>📋 Complaint Details</h3>
+
+                    <p>
+                        <b>Complaint ID:</b>
+                        ${found.complaintId}
+                    </p>
+
+                    <p>
+                        <b>Category:</b>
+                        ${found.category}
+                    </p>
+
+                    <p>
+                        <b>Location:</b>
+                        ${found.location}
+                    </p>
+
+                    <p>
+                        <b>Priority:</b>
+                        ${found.priority}
+                    </p>
+
+                    <p>
+                        <b>Department:</b>
+                        ${found.department}
+                    </p>
+
+                    <p>
+                        <b>Status:</b>
+                        ${found.status}
+                    </p>
+
+                    <p>
+                        <b>Action Taken:</b>
+                        ${found.actionTaken || "Not updated yet"}
+                    </p>
+
+                </div>
+
+            `;
+
+        }
+
+        else{
+
+            result.innerHTML = `
+
+                <p style="color:red; font-weight:bold;">
+
+                    ❌ Complaint Not Found
+
+                </p>
+
+            `;
+
+        }
+
+    }
+
+    catch(error){
+
+        console.error(
+            "Search Error:",
+            error
+        );
+
+    }
+
+};
+
+
+// ======================================
+// DOWNLOAD REPORT
+// ======================================
+
+window.downloadReport = function(){
+
+    alert(
+        "📄 Complaint Report Generated Successfully!"
+    );
+
+};
+
+
+// ======================================
+// SIMPLE BAR CHART
+// ======================================
+
+const barCanvas =
+    document.getElementById("barChart");
+
+
+if(barCanvas){
+
+    const barCtx =
+        barCanvas.getContext("2d");
+
+
+    new Chart(barCtx, {
+
+        type: "bar",
+
+        data: {
+
+            labels:
+                ["Jan","Feb","Mar","Apr","May","Jun"],
+
+            datasets: [{
+
+                label: "Complaints",
+
+                data:
+                    [15,22,18,25,30,20],
+
+                backgroundColor: [
+
+                    "#4CAF50",
+                    "#2196F3",
+                    "#FFC107",
+                    "#FF5722",
+                    "#9C27B0",
+                    "#009688"
+
+                ],
+
+                borderRadius: 8
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: false
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
